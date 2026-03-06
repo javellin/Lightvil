@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> LIGHTVIL | A soluçao de Energia para o LADO LESTE </title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --electric-blue: #ff0800;
+            --electric-purple: #f8bf02;
+            --warning-yellow: #2bff00;
+            --dark-navy: #0a0e27;
+            --darker: #050817;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-navy);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background com circuitos */
+        .bg-circuits {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(123, 44, 191, 0.15) 0%, transparent 50%),
+                var(--dark-navy);
+        }
+
+        .circuit-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background-image: 
+                linear-gradient(90deg, var(--electric-blue) 1px, transparent 1px),
+                linear-gradient(var(--electric-blue) 1px, transparent 1px);
+            background-size: 100px 100px;
+            animation: circuitPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes circuitPulse {
+            0%, 100% { opacity: 0.05; }
+            50% { opacity: 0.15; }
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--electric-blue);
+            box-shadow: 0 5px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 20px rgb(123, 255, 0);
+            animation: electricPulse 2s infinite;
+        }
+
+        @keyframes electricPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.8), 0 0 60px rgba(123, 44, 191, 0.4); }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+
+        .server-badge {
+            font-size: 0.7rem;
+            color: var(--warning-yellow);
+            border: 1px solid var(--warning-yellow);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--electric-blue);
+            transition: width 0.3s;
+            box-shadow: 0 0 10px var(--electric-blue);
+        }
+
+        .nav-links a:hover {
+            color: var(--electric-blue);
+            text-shadow: 0 0 10px var(--electric-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, transparent 50%, rgba(123,44,191,0.1) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,212,255,0.2) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--electric-blue);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--electric-blue);
+            margin-bottom: 30px;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--electric-blue), #fff, var(--electric-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5));
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #a0aec0;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Botões */
+        .btn {
+            padding: 18px 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: 2px solid var(--electric-blue);
+            background: transparent;
+            color: var(--electric-blue);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover {
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-filled {
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            color: #fff;
+            border: none;
+        }
+
+        .btn-filled:hover {
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.6);
+        }
+
+        /* Seções */
+        section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--electric-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            border: 1px solid var(--electric-blue);
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: #718096;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--electric-purple));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(123,44,191,0.2));
+            border: 1px solid var(--electric-blue);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .service-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover .service-icon::after {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .service-card p {
+            color: #a0aec0;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .service-price {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--electric-blue);
+        }
+
+        /* Status da Rede */
+        .network-status {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,44,191,0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 80px 0;
+        }
+
+        .network-status::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 212, 255, 0.03) 10px,
+                rgba(0, 212, 255, 0.03) 20px
+            );
+            animation: scan 10s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .status-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            box-shadow: 0 0 20px var(--electric-blue);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .status-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .status-label {
+            color: #718096;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Equipe */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .team-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            z-index: -1;
+        }
+
+        .team-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .team-role {
+            color: var(--electric-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .team-card p {
+            color: #718096;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Contato */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .contact-info p {
+            color: #a0aec0;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--electric-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            background: var(--glass);
+            padding: 40px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--electric-blue);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 50px 30px;
+            border-top: 2px solid var(--electric-blue);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--electric-blue), var(--electric-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #718096;
+            text-decoration: none;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--electric-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--electric-blue);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--electric-blue);
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .footer-bottom {
+            color: #4a5568;
+            font-size: 0.85rem;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-bottom span {
+            color: var(--electric-blue);
+        }
+
+        /* Responsivo */
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-navy);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--electric-blue);
+            border-radius: 5px;
+        }
+
+        /* Loading animation */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--electric-purple));
+            z-index: 9999;
+            animation: loading 2s ease-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-bar"></div>
+    <div class="bg-circuits"></div>
+    <div class="circuit-lines"></div>
+
+    <nav>
+        <div class="logo-container">
+            <div class="logo-icon">
+  <img src="Logo_Lightvil.png" alt="Logo" style="width:90px; height:90px;">
+</div>
+            <div>
+                  <div class="logo-text">  LIGHTVIL</div>
+                  <span class="server-badge"> Lado Leste </span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#rede">Rede</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Energia para o LADO LESTE</div>
+            <h1>LIGHTVIL</h1>
+            <p>A maior empresa de energia elétrica do lado leste</p>
+            <a href="#contato" class="btn btn-filled">Solicitar Ligação</a>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">15K+</div>
+                    <div class="stat-label">Clientes Atendidos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime da Rede</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Atendimento</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <div class="section-header">
+            <div class="section-tag">Nossos Serviços</div>
+            <h2 class="section-title">Soluções Elétricas</h2>
+            <p class="section-subtitle">Oferecemos serviços completos de energia para residências, empresas e indústrias em todo o lado leste</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Ligação Residencial</h3>
+                <p>Instalação completa de energia elétrica para sua casa ou apartamento. Inclui medição, cabeamento e caixa de luz.</p>
+                <div class="service-price">$2.500</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>Ligação Comercial</h3>
+                <p>Soluções de energia para empresas, lojas e escritórios. Capacidade aumentada e medição trifásica.</p>
+                <div class="service-price">$5.000</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏭</div>
+                <h3>Ligação Industrial</h3>
+                <p>Alta tensão para fábricas e indústrias. Transformadores, subestações e manutenção preventiva.</p>
+                <div class="service-price">$15.000</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Manutenção</h3>
+                <p>Reparos emergenciais, troca de postes, reestabelecimento de energia e inspeções de segurança.</p>
+                <div class="service-price">$500/h</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Upgrade de Potência</h3>
+                <p>Aumente a capacidade elétrica da sua propriedade. Ideal para quem instala equipamentos novos.</p>
+                <div class="service-price">$3.000</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌱</div>
+                <h3>Energia Solar</h3>
+                <p>Instalação de painéis solares para redução de custos. Sustentabilidade para o lado leste.</p>
+                <div class="service-price">$25.000</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚧</div>
+                <h3>VERIFICAÇÃO E LIBERAÇAO </h3>
+                <p>Fazemos tambem a verificação e liberaçao para diversas areas internas a pedida da prefeitura do lado leste.</p>
+                <div class="service-price">A DEFINIR</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rede">
+        <div class="section-header">
+            <div class="section-tag">Status da Rede</div>
+            <h2 class="section-title">Monitoramento em Tempo Real</h2>
+            <p class="section-subtitle">Acompanhe a performance da nossa rede elétrica em toda a cidade</p>
+        </div>
+
+        <div class="network-status">
+            <div class="status-indicator" style="width: 30px; height: 30px; margin-bottom: 20px;"></div>
+            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 10px; position: relative; z-index: 1;">Sistema Operacional</h3>
+            <p style="color: #718096; position: relative; z-index: 1;">Todos os sistemas funcionando normalmente</p>
+
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-value">534</div>
+                    <div class="status-label">Postes Ativos</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value">12MW</div>
+                    <div class="status-label">Geração Atual</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value">2</div>
+                    <div class="status-label">Subestações</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-value">1</div>
+                    <div class="status-label">Quedas Hoje</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe">
+        <div class="section-header">
+            <div class="section-tag">Nossa Equipe</div>
+            <h2 class="section-title">Diretoria LIGHTVIL</h2>
+            <p class="section-subtitle">Profissionais qualificados para manter o lado leste iluminada</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👨‍💼</div>
+                <h3>Cristopher Lightvil</h3>
+                <div class="team-role">CEO & Fundador</div>
+                <p>Responsável pela visão estratégica e expansão da empresa no lado leste.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍🔧</div>
+                <h3>Rodolfo Villight</h3>
+                <div class="team-role">Diretora de Operações</div>
+                <p>Coordena as equipes técnicas e manutenção da rede elétrica.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Amanda Lightvil</h3>
+                <div class="team-role">C.E.O Marketing</div>
+                <p>Responsavel por realizar as estrategias para cresicmento da empresa.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💼</div>
+                <h3>Rosangela Villight</h3>
+                <div class="team-role">Marketing</div>
+                <p>Trabalha na divulgação e markentig da empresa.</p>
+            </div>
+        </div>
+        <div class="section-header">
+            <h2 class="section-title">FUNCIONARIOS</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👨‍💼</div>
+                <h3>Mathias Houdini</h3>
+                <div class="team-role">Supervisor Geral</div>
+                <p>Responsavel por bolar uma estrategia para equipe de rua.</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍🔧</div>
+                <h3>Pedro Bololo</h3>
+                <div class="team-role">Supervisor de rua</div>
+                <p>Organiza a equipe e designa a funçoes dos mesmos na rua</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <h3>Lili Salamaleiko</h3>
+                <div class="team-role">Operador</div>
+                <p>Opera nas areas de riscos, como energia de alta tensão </p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💼</div>
+                <h3>Romulus Salomon</h3>
+                <div class="team-role">Eletricista Chefe</div>
+            </div>
+           
+            <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Vinicius Mulandinga</h3>
+                <div class="team-role">Eletricista</div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Montanha Vitale</h3>
+                <div class="team-role">Eletricista</div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Yuri Silva</h3>
+                <div class="team-role">Auxiliar de eletricista</div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Ruberval Villon</h3>
+                <div class="team-role">Auxiliar de eletricista</div>
+            </div>
+             
+            <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Noahh Malanoski</h3>
+                <div class="team-role">Auxiliar de eletricista</div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Rafael Villon</h3>
+                <div class="team-role">Auxiliar de eletricista</div>
+            </div>
+
+              <div class="team-card">
+                <div class="team-avatar">🔧</div>
+                <h3>Bryan Casanova</h3>
+                <div class="team-role">Auxiliar de eletricista</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="section-header">
+            <div class="section-tag">Fale Conosco</div>
+            <h2 class="section-title">Solicite um Orçamento</h2>
+            <p class="section-subtitle">Entre em contato para novas ligações, manutenção ou emergências</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informações de Contato</h3>
+                <p>Estamos disponíveis 24 horas por dia para atender suas necessidades elétricas. Para emergências, utilize o canal prioritário.</p>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Endereço</strong><br>
+                        Avenida dos eletricistas, 1500<br>
+                        Centro Indrustrial, Lado leste
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <strong>Telefone</strong><br>
+                        180-171 (Emergência)<br>
+                        171-180 (Comercial)
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        contato@lightvil.gg<br>
+                        emergencia@lightvil.gg
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <strong>Horário</strong><br>
+                        Comercial: 9h às 18h<br>
+                        Emergência: 24h
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Mensagem enviada! Entraremos em contato em breve.');">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" placeholder=" 123-456" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Serviço</label>
+                        <select required>
+                            <option value="">Selecione...</option>
+                            <option value="residencial">Ligação Residencial</option>
+                            <option value="comercial">Ligação Comercial</option>
+                            <option value="industrial">Ligação Industrial</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="emergencia">Emergência</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensagem</label>
+                        <textarea placeholder="Descreva sua necessidade..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-filled" style="width: 100%;">Enviar Solicitação</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">LIGHTVIL</div>
+
+            <div class="footer-links">
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#rede">Status</a>
+                <a href="#equipe">Equipe</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="social-links">
+                <a href="#" title="Discord">💬</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Email">✉️</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 LIGHTVIL Energia. Todos os direitos reservados.</p>
+                <p style="margin-top: 10px;">Uma empresa da cidade <span>LADO LESTE </span></p>
+                <p style="margin-top: 5px; font-size: 0.75rem; opacity: 0.6;">Não somos uma empresa real. Este é um site fictício para roleplay.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animação de entrada
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .team-card, .status-item').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+
+        // Contador animado
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Animar estatísticas quando visíveis
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const finalValue = parseInt(stat.textContent);
+                        if (!isNaN(finalValue)) {
+                            animateValue(stat, 0, finalValue, 2000);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) statsObserver.observe(heroStats);
+    </script>
+</body>
+</html>
